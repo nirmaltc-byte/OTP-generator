@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OTP Registration</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="flex min-h-screen items-center justify-center bg-gray-900 p-4">
+  <div class="w-full max-w-sm rounded-lg bg-white p-6 shadow-md">
+    <h1 class="mb-6 text-center text-2xl font-bold text-gray-800">
+      Sign Up
+    </h1>
+
+    <form onsubmit="registerUser(event)">
+      <input
+        class="mb-3 w-full rounded border border-gray-300 p-3 outline-none focus:border-blue-500"
+        type="text"
+        id="name"
+        placeholder="Name"
+        required
+      />
+
+      <input
+        class="mb-3 w-full rounded border border-gray-300 p-3 outline-none focus:border-blue-500"
+        type="email"
+        id="email"
+        placeholder="Email"
+        required
+      />
+
+      <input
+        class="mb-4 w-full rounded border border-gray-300 p-3 outline-none focus:border-blue-500"
+        type="password"
+        id="password"
+        placeholder="Password"
+        required
+      />
+
+      <button
+        class="w-full rounded bg-red-500 py-3 font-semibold text-white hover:bg-blue-600"
+        type="submit"
+      >
+        Sign Up
+      </button>
+    </form>
+  </div>
+
+  <script>
+    function registerUser(event) {
+      event.preventDefault();
+
+      const otp = Math.floor(1000 + Math.random() * 9000);
+      alert("Registration successful! Your OTP is: " + otp);
+    }
+  </script>
+</body>
+</html>
